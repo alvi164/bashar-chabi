@@ -1,3 +1,9 @@
+> [!IMPORTANT]
+> **Archived — development has moved to v2.**
+> This repository (v1) is kept for history and reference only and is no longer actively developed. The canonical, actively maintained version is **[bashar-chabi-v2](https://github.com/alvi164/bashar-chabi-v2)** — please use, star, and contribute there instead.
+>
+> Additional tests and analytics work that existed only in this v1 codebase has been ported forward into v2 as part of its upgrade pull request, so nothing of value is lost by archiving v1.
+
 # Bashar Chabi (বাসার চাবি)
 
 > **“বাসার চাবি, এখন আপনার হাতে”**  
@@ -89,8 +95,8 @@ basharchabi/
 ### Installation
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/basharchabi.git
-cd basharchabi
+git clone https://github.com/alvi164/bashar-chabi.git
+cd bashar-chabi
 
 # Install dependencies
 npm install
@@ -170,3 +176,9 @@ The script sets `{ admin: true }` custom claims on the user record. Security rul
 - [ ] **Phase 5 — Visits & Household Services:** Inspection booking, customer requests, manual assignment.
 - [ ] **Phase 6 — Security, Accessibility & QA:** Full emulator security tests, E2E tests, WCAG AA compliance.
 - [ ] **Phase 7 — Staging & Deployment:** Production readiness checklist and deployment.
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE).
