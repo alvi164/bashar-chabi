@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { validatePropertyInput } from '../../utils/validation.ts';
+import { isValidPropertyTransition, validatePropertyInput } from '../../utils/validation.ts';
 
 describe('Phase 3 Property Validation & Repository Logic', () => {
   const validPropertyInput = {
@@ -104,19 +104,20 @@ describe('Phase 3 Property Validation & Repository Logic', () => {
       { from: 'rejected', to: 'pending_review' },
       { from: 'pending_review', to: 'published' },
       { from: 'pending_review', to: 'rejected' },
-    ];
+    ] as const;
 
     allowed.forEach(({ from, to }) => {
       // Valid transitions must be permitted
-      expect(['draft', 'rejected'].includes(from) && to === 'pending_review' ||
-             from === 'pending_review' && ['published', 'rejected'].includes(to)).toBe(true);
+      expect(isValidPropertyTransition(from, to)).toBe(true);
     });
 
     // Prohibited transitions in Phase 3:
     // draft -> published (direct self-publishing blocked)
     // rejected -> published (direct approval blocked)
     // draft -> rejected
-    expect(['draft'].includes('draft') && 'published' === 'pending_review').toBe(false);
+    expect(isValidPropertyTransition('draft', 'published')).toBe(false);
+    expect(isValidPropertyTransition('rejected', 'published')).toBe(false);
+    expect(isValidPropertyTransition('draft', 'rejected')).toBe(false);
   });
 
   it('enforces mandatory non-empty rejection reason on admin reject operations', () => {
